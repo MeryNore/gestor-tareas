@@ -101,3 +101,7 @@ Al principio nos costó entender por qué los cambios en el código o en la conf
 ## 7. Colaboración
 
 **Enlaces a Pull Requests relevantes:**
+- Pull request `feature/docker` -> `develop`
+https://github.com/MeryNore/gestor-tareas/pull/29
+- Pull request `develop` -> `main`
+https://github.com/MeryNore/gestor-tareas/pull/30
