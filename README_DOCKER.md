@@ -38,3 +38,15 @@ docker compose down
 ## Posibles problemas
 
 Escribid brevemente un error encontrado y cómo lo habéis solucionado.
+
+### Error 1 - Puerto 8080 ocupado: qué ocurrió y cómo lo resolvimos
+
+Al intentar iniciar el nuevo sistema mediante Docker Compose utilizando el puerto 8080, apareció un error indicando que dicho puerto ya estaba ocupado. El problema se debía a que seguía ejecutándose el contenedor individual que habíamos utilizado en el paso anterior, el cual estaba utilizando ese mismo puerto. Para solucionarlo, detuvimos y eliminamos el contenedor antiguo con el comando docker rm -f gestor-tareas, liberando así el puerto 8080.
+
+### Error 2 - Imagen no actualizada: qué ocurrió y cómo lo resolvimos
+
+Después de modificar el título de la aplicación en el código y volver a generar la imagen de Docker, comprobamos que, al acceder de nuevo a la página, seguía apareciendo el título anterior. Esto ocurría porque el contenedor que estaba en ejecución seguía utilizando la versión antigua de la imagen. Para resolverlo, detuvimos y eliminamos el contenedor anterior mediante los comandos docker stop y docker rm. Posteriormente, creamos un nuevo contenedor utilizando la imagen actualizada, consiguiendo que se reflejaran los cambios realizados.
+
+### Error 3 - Servicio incorrecto en Nginx: qué ocurrió y cómo lo resolvimos
+
+Durante la configuración inicial, el proxy de Nginx no conseguía establecer conexión con nuestra aplicación web, lo que provocaba errores al intentar acceder a la página. Tras revisar el archivo de configuración de Nginx (default.conf), detectamos que el destino al que intentaba conectarse no coincidía con el nombre del servicio definido en el archivo compose.yaml. Para solucionarlo, modificamos la configuración de Nginx y cambiamos el destino para que apuntara correctamente al servicio web, permitiendo así que el proxy se comunicara con la aplicación.
